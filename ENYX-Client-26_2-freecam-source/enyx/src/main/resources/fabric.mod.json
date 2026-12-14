@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "enyx",
+  "version": "${version}",
+  "name": "ENYX Client",
+  "description": "Neon-purple PvP utility client. Cheat modules run only in singleplayer and on servers you have allowlisted.",
+  "environment": "client",
+  "icon": "assets/enyx/icon.png",
+  "entrypoints": { "client": ["dev.enyx.client.Enyx"] },
+  "mixins": ["enyx.mixins.json"],
+  "accessWidener": "enyx.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

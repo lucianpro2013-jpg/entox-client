@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.enyx.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CameraMixin", "GameRendererMixin", "ClientPacketListenerMixin", "EntityMixin", "EntityRendererMixin", "LocalPlayerMixin", "MinecraftMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
