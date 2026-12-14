@@ -1,12 +1,33 @@
-name: build
-on: [push, workflow_dispatch]
+
+name: Build ENYX Client
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 25 }
-      - run: unzip -oq entox-update.zip && cd entox-update && sh gradlew build
-      - uses: actions/upload-artifact@v4
-        with: { name: entox-jar, path: entox-update/build/libs/*.jar }
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build ENYX Client
+        run: |
+          cd ENYX-Client-26_2-freecam-source/enyx
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload ENYX JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENYX-Client
+          path: ENYX-Client-26_2-freecam-source/enyx/build/libs/*.jar
